@@ -251,14 +251,23 @@ bulunur.
 
 Örnek olarak bir konumun kaydedilmesi sürecindeki katman ilişkisi aşağıdaki gibidir:
 
+
 ```mermaid
 flowchart TD
-    A["Kullanıcı Arayüzü<br/>AddressFormScreen"] --> B["LocationOperationsController"]
-    B --> C["LocationOperationsUseCase"]
-    C --> D["LocationsRepository"]
-    D --> E["LocationsRepositoryImpl"]
-    E --> F["LocationsRemoteDataSource"]
-    F --> G[("Supabase Database")]
+    A["Kullanıcı Arayüzü - AddressFormScreen"]
+    B["LocationOperationsController"]
+    C["LocationOperationsUseCase"]
+    D["LocationsRepository"]
+    E["LocationsRepositoryImpl"]
+    F["LocationsRemoteDataSource"]
+    G["Supabase Database"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
 
     style A fill:#e8e1ff,stroke:#8064d8,color:#25203a
     style B fill:#e8e1ff,stroke:#8064d8,color:#25203a
@@ -267,8 +276,8 @@ flowchart TD
     style E fill:#e2f4e9,stroke:#4c9870,color:#25203a
     style F fill:#e2f4e9,stroke:#4c9870,color:#25203a
     style G fill:#fff0d9,stroke:#c58b36,color:#25203a
-
 ```
+
 
 Bu akışta kullanıcı arayüzü doğrudan Supabase veritabanıyla iletişim kurmaz. İstek controller ve use case üzerinden repository katmanına iletilir. Veri erişimi, ilgili repository implementasyonu ve remote data source tarafından gerçekleştirilir.
 
@@ -754,7 +763,7 @@ Flutter SDK sürümü, projenin `pubspec.yaml` dosyasındaki SDK gereksinimiyle 
 Öncelikle projeyi GitHub üzerinden yerel bilgisayara indirin:
 
 ```bash
-git clone <REPOSITORY_URL>
+git clone <https://github.com/zehrakorkmaaz/KonumNoktam.git>
 ```
 
 Proje dizinine geçin:
