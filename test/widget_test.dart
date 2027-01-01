@@ -7,7 +7,7 @@ void main() {
   ) async {
     await tester.pumpWidget(const MyApp());
 
-    expect(find.text('Konumların,\nher zaman yanında.'), findsOneWidget);
+    expect(find.text('Konumların\nher zaman yanında.'), findsOneWidget);
     expect(find.text('Giriş Yap'), findsOneWidget);
     expect(find.text('Yeni Hesap Oluştur'), findsOneWidget);
     expect(find.text('0'), findsNothing);

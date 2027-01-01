@@ -173,16 +173,20 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             borderRadius: BorderRadius.circular(14),
           ),
-          child: const Icon(
-            Icons.location_on_rounded,
-            color: Colors.white,
-            size: 26,
-          ),
+          child: ClipRRect(
+  borderRadius: BorderRadius.circular(12),
+  child: Image.asset(
+    'assets/images/logo.png',
+    width: 48,
+    height: 48,
+    fit: BoxFit.cover,
+  ),
+),
         ),
         const SizedBox(width: 11),
         const Expanded(
           child: Text(
-            'Konum Defterim',
+            'Konum Noktam',
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w900,

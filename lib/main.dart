@@ -156,56 +156,38 @@ class MyHomePage extends StatelessWidget {
     );
   }
 
-  Widget _buildLogo() {
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        Container(
-          width: 170,
-          height: 170,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: _primaryColor.withValues(alpha: 0.06),
-          ),
+ Widget _buildLogo() {
+  return Stack(
+    alignment: Alignment.center,
+    children: [
+      Container(
+        width: 170,
+        height: 170,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: _primaryColor.withValues(alpha: 0.06),
         ),
-        Container(
-          width: 135,
-          height: 135,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: _primaryColor.withValues(alpha: 0.09),
-          ),
+      ),
+      Container(
+        width: 135,
+        height: 135,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: _primaryColor.withValues(alpha: 0.09),
         ),
-        Container(
-          width: 100,
-          height: 100,
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [
-                Color(0xFF9B82EA),
-                Color(0xFF7053C5),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.circular(32),
-            boxShadow: [
-              BoxShadow(
-                color: _primaryColor.withValues(alpha: 0.25),
-                blurRadius: 25,
-                offset: const Offset(0, 10),
-              ),
-            ],
-          ),
-          child: const Icon(
-            Icons.location_on_rounded,
-            color: Colors.white,
-            size: 57,
-          ),
+      ),
+      ClipRRect(
+        borderRadius: BorderRadius.circular(32),
+        child: Image.asset(
+          'assets/images/logo.png',
+          width: 110,
+          height: 110,
+          fit: BoxFit.contain,
         ),
-      ],
-    );
-  }
+      ),
+    ],
+  );
+}
 
   Widget _buildLoginButton(BuildContext context) {
     return SizedBox(
@@ -329,7 +311,7 @@ class MyHomePage extends StatelessWidget {
                   const SizedBox(height: 30),
 
                   const Text(
-                    'Konumların,\nher zaman yanında.',
+                    'Konumların\nher zaman yanında.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 31,

@@ -147,31 +147,15 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _buildLogo() {
-    return Container(
-      width: 94,
-      height: 94,
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF9B82EA), Color(0xFF7053C5)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(29),
-        boxShadow: [
-          BoxShadow(
-            color: _primaryColor.withValues(alpha: 0.24),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
-      child: const Icon(
-        Icons.location_on_rounded,
-        color: Colors.white,
-        size: 51,
-      ),
-    );
-  }
+  return SizedBox(
+    width: 130,
+    height: 130,
+    child: Image.asset(
+      'assets/images/logo.png',
+      fit: BoxFit.contain,
+    ),
+  );
+}
 
   Widget _buildLoginCard() {
     return Container(
