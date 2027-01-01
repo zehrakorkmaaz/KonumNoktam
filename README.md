@@ -374,21 +374,22 @@ Uygulamada temel olarak üç veritabanı tablosu kullanılmaktadır:
 - `konumlar`: Kullanıcıların kaydettiği konumların ve adres bilgilerinin saklanması.
 - `konum_fotograflari`: Konumlara ait fotoğraf kayıtlarının tutulması.
 
+
 ### Veritabanı Şeması
 
 ```mermaid
 erDiagram
-    AUTH_USERS ||--o| PROFILES : "has"
-    AUTH_USERS ||--o{ KONUMlar : "owns"
-    AUTH_USERS ||--o{ KONUM_FOTOGRAFLARI : "uploads"
-    KONUMlar ||--o{ KONUM_FOTOGRAFLARI : "contains"
+    AUTH_USERS ||--o| PROFILES : has
+    AUTH_USERS ||--o{ KONUMLAR : owns
+    AUTH_USERS ||--o{ KONUM_FOTOGRAFLARI : uploads
+    KONUMLAR ||--o{ KONUM_FOTOGRAFLARI : contains
 
     AUTH_USERS {
         uuid id PK
     }
 
     PROFILES {
-        uuid id PK, FK
+        uuid id PK
         text full_name
         text phone
         text avatar_icon
@@ -396,7 +397,7 @@ erDiagram
         timestamptz updated_at
     }
 
-    KONUMlar {
+    KONUMLAR {
         int8 id PK
         uuid user_id FK
         float8 enlem
@@ -413,7 +414,7 @@ erDiagram
         text posta_kodu
         text adres_tarifi
         text kategori
-        bool is_favorite
+        boolean is_favorite
         timestamptz created_at
     }
 
@@ -425,6 +426,7 @@ erDiagram
         timestamptz created_at
     }
 ```
+
 
 ### 1. Profiles Tablosu
 
@@ -574,27 +576,34 @@ Bu yapı, fotoğraf dosyaları ile veritabanındaki fotoğraf kayıtlarının bi
 
 Konum Noktam, kullanıcıların hesap oluşturmasından konumlarını kaydetmesine ve yönetmesine kadar uzanan bir işlem akışı üzerine kurulmuştur.
 
+
 ### Genel Kullanıcı Akışı
 
 ```mermaid
 flowchart TD
     A["Uygulamanın Başlatılması"] --> B["Karşılama Ekranı"]
     B --> C{"Kullanıcı İşlemi"}
+
     C -->|Giriş Yap| D["Oturum Açma"]
     C -->|Kayıt Ol| E["Yeni Hesap Oluşturma"]
+
     E --> D
     D --> F["Ana Navigasyon"]
+
     F --> G["Ana Sayfa"]
     F --> H["Harita"]
     F --> I["Konumlarım"]
     F --> J["Profil"]
+
     H --> K["Konum Seçimi"]
     K --> L["Adres Bilgilerinin Alınması"]
     L --> M["Konum Kaydetme"]
     M --> I
+
     I --> N["Konum Detayları"]
     N --> O["Düzenleme / Fotoğraf Yönetimi"]
 ```
+
 
 ### 1. Kimlik Doğrulama Akışı
 
